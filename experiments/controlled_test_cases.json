@@ -1,60 +1,80 @@
 [
     {
         "test_id": "PYRA-T001",
-        "description": "Process name is present",
+        "description": "Process name and executable are present",
         "event": {
             "timestamp": "2026-11-30T10:00:00Z",
             "host": "kali",
             "process": "python",
+            "process_executable": "/usr/bin/python",
             "dataset": "process"
         },
-        "expected_observation": true
+        "expected_observations": {
+            "PC-OBS-001": true,
+            "PC-OBS-002": true
+        }
     },
     {
         "test_id": "PYRA-T002",
-        "description": "Process name is missing",
+        "description": "Process name and executable are missing",
         "event": {
             "timestamp": "2026-11-30T10:01:00Z",
             "host": "kali",
             "process": null,
+            "process_executable": null,
             "dataset": "process"
         },
-        "expected_observation": false
+        "expected_observations": {
+            "PC-OBS-001": false,
+            "PC-OBS-002": false
+        }
     },
     {
         "test_id": "PYRA-T003",
-        "description": "Process name is empty",
+        "description": "Process name and executable are empty",
         "event": {
             "timestamp": "2026-11-30T10:02:00Z",
             "host": "kali",
             "process": "",
+            "process_executable": "",
             "dataset": "process"
         },
-        "expected_observation": false
+        "expected_observations": {
+            "PC-OBS-001": false,
+            "PC-OBS-002": false
+        }
     },
     {
         "test_id": "PYRA-T004",
-        "description": "Network event without process name",
+        "description": "Network event without process information",
         "event": {
             "timestamp": "2026-11-30T10:03:00Z",
             "host": "kali",
             "process": null,
+            "process_executable": null,
             "dataset": "socket",
             "destination_ip": "192.0.2.10"
         },
-        "expected_observation": false
+        "expected_observations": {
+            "PC-OBS-001": false,
+            "PC-OBS-002": false
+        }
     },
     {
         "test_id": "PYRA-T005",
-        "description": "File event with process name",
+        "description": "File event with process information",
         "event": {
             "timestamp": "2026-11-30T10:04:00Z",
             "host": "kali",
             "process": "text-editor",
+            "process_executable": "/usr/bin/text-editor",
             "dataset": "file_integrity",
             "file_path": "/tmp/example.txt"
         },
-        "expected_observation": true
+        "expected_observations": {
+            "PC-OBS-001": true,
+            "PC-OBS-002": true
+        }
     },
     {
         "test_id": "PC-005",
@@ -70,6 +90,9 @@
             "event_module": "auditd",
             "event_action": "ran-command"
         },
-        "expected_observation": false
+        "expected_observations": {
+            "PC-OBS-001": false,
+            "PC-OBS-002": true
+        }
     }
 ]

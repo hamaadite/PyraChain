@@ -6,5 +6,13 @@
         "condition": "not_empty",
         "description": "Records events containing a process name.",
         "classification": "telemetry_observation"
+    },
+    {
+        "rule_id": "PC-OBS-002",
+        "name": "Process executable present",
+        "field": "process_executable",
+        "condition": "not_empty",
+        "description": "Records events containing a process executable path.",
+        "classification": "telemetry_observation"
     }
 ]
