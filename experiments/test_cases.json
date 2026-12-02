@@ -1,0 +1,34 @@
+[
+  {
+    "id": "PC-001",
+    "description": "Synthetic positive test",
+    "expected": true,
+    "event": {
+      "process": "python"
+    }
+  },
+  {
+    "id": "PC-002",
+    "description": "Synthetic negative test",
+    "expected": false,
+    "event": {
+      "process": "firefox-esr"
+    }
+  },
+  {
+    "id": "PC-003",
+    "description": "Synthetic negative test",
+    "expected": false,
+    "event": {
+      "process": "java"
+    }
+  },
+  {
+    "id": "PC-004",
+    "description": "Synthetic missing-data test",
+    "expected": false,
+    "event": {
+      "process": null
+    }
+  }
+]

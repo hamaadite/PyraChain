@@ -1,0 +1,185 @@
+
+[
+    {
+        "rule_id": "PYRA-MAP-001",
+        "observation": "command_execution_observed",
+        "required_event_module": ["auditd"],
+        "required_event_category": ["process"],
+        "required_event_action": ["ran-command"],
+        "required_evidence": [
+            "auditd_command",
+            "timestamp",
+            "host",
+            "user"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "observation_only",
+        "reason": "An auditd command execution event was recorded. Command execution alone does not establish malicious activity."
+    },
+    {
+        "rule_id": "PYRA-MAP-002",
+        "observation": "network_connection_observed",
+        "required_event_module": ["system"],
+        "required_event_category": ["network"],
+        "required_event_action": ["network_flow"],
+        "required_evidence": [
+            "source_ip",
+            "destination_ip",
+            "destination_port",
+            "timestamp",
+            "host"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "requires_context",
+        "reason": "A network flow alone does not establish command and control or malicious communication."
+    },
+    {
+        "rule_id": "PYRA-MAP-003",
+        "observation": "file_activity_observed",
+        "required_event_module": ["file_integrity"],
+        "required_event_category": ["file"],
+        "required_event_action": [
+            "created",
+            "updated",
+            "attributes_modified",
+            "moved",
+            "initial_scan"
+        ],
+        "required_evidence": [
+            "file_path",
+            "timestamp",
+            "host"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "requires_context",
+        "reason": "File activity alone does not establish malicious file modification."
+    },
+    {
+        "rule_id": "PYRA-MAP-004",
+        "observation": "process_lifecycle_observed",
+        "required_event_module": ["system"],
+        "required_event_category": ["process"],
+        "required_event_action": [
+            "process_started",
+            "process_stopped",
+            "existing_process",
+            "process_error"
+        ],
+        "required_evidence": [
+            "pid",
+            "timestamp",
+            "host"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "observation_only",
+        "reason": "A process lifecycle event provides evidence of process activity but does not independently establish adversary behaviour."
+    },
+    {
+        "rule_id": "PYRA-MAP-005",
+        "observation": "authentication_and_session_activity_observed",
+        "required_event_module": ["auditd"],
+        "required_event_category": [
+            "authentication",
+            "session",
+            "iam"
+        ],
+        "required_event_action": [
+            "was-authorized",
+            "authenticated",
+            "logged-in",
+            "acquired-credentials",
+            "disposed-credentials",
+            "refreshed-credentials",
+            "changed-login-id-to",
+            "existing_user",
+            "added-group-account-to",
+            "started-session",
+            "ended-session"
+        ],
+        "required_evidence": [
+            "timestamp",
+            "host",
+            "user"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "requires_context",
+        "reason": "Authentication, identity and session events require additional context before adversary behaviour can be inferred."
+    },
+    {
+        "rule_id": "PYRA-MAP-006",
+        "observation": "service_lifecycle_observed",
+        "required_event_module": ["auditd"],
+        "required_event_category": ["process"],
+        "required_event_action": [
+            "started-service",
+            "stopped-service"
+        ],
+        "required_evidence": [
+            "timestamp",
+            "host"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "requires_context",
+        "reason": "Service start and stop events require additional context to determine whether they are benign administrative activity or suspicious behaviour."
+    },
+    {
+        "rule_id": "PYRA-MAP-007",
+        "observation": "auditd_security_configuration_activity_observed",
+        "required_event_module": ["auditd"],
+        "required_event_category": [
+            "configuration",
+            "network",
+            "intrusion_detection"
+        ],
+        "required_event_action": [
+            "loaded-firewall-rule-to",
+            "changed-promiscuous-mode-on-device",
+            "changed-audit-configuration"
+        ],
+        "required_evidence": [
+            "timestamp",
+            "host"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "requires_context",
+        "reason": "Security configuration and network interface changes may be legitimate administration or suspicious activity; additional evidence is required."
+    },
+    {
+        "rule_id": "PYRA-MAP-008",
+        "observation": "program_crash_observed",
+        "required_event_module": ["auditd"],
+        "required_event_category": ["process"],
+        "required_event_action": ["crashed-program"],
+        "required_evidence": [
+            "timestamp",
+            "host"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "observation_only",
+        "reason": "A program crash is an observed system event and does not by itself establish an attack."
+    },
+    {
+        "rule_id": "PYRA-MAP-009",
+        "observation": "system_login_observed",
+        "required_event_module": ["system"],
+        "required_event_category": ["authentication"],
+        "required_event_action": ["user_login"],
+        "required_evidence": [
+            "timestamp",
+            "host",
+            "user"
+        ],
+        "attack_mapping": null,
+        "attack_framework": "MITRE ATT&CK",
+        "mapping_status": "observation_only",
+        "reason": "A system login event records authentication activity but does not independently establish unauthorized access."
+    }
+]

@@ -1,0 +1,29 @@
+{
+    "frameworks": [
+        {
+            "name": "MITRE ATT&CK",
+            "dimension": "behavior",
+            "purpose": "Describe adversary behavior using a structured knowledge base."
+        },
+        {
+            "name": "Cyber Kill Chain",
+            "dimension": "lifecycle",
+            "purpose": "Organize intrusion activity into lifecycle stages."
+        },
+        {
+            "name": "Unified Kill Chain",
+            "dimension": "lifecycle",
+            "purpose": "Provide a broader lifecycle perspective using our simplified project representation."
+        },
+        {
+            "name": "Pyramid of Pain",
+            "dimension": "indicator_resilience",
+            "purpose": "Describe the relative difficulty adversaries face when changing detection indicators."
+        }
+    ],
+    "relationship_model": {
+        "type": "complementary_dimensions",
+        "validated": false,
+        "description": "The frameworks provide complementary analytical perspectives. Relationships must be validated rather than assumed."
+    }
+}

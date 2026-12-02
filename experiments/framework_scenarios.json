@@ -1,0 +1,78 @@
+[
+    {
+        "scenario_id": "PYRA-S001",
+        "name": "Benign process execution",
+        "category": "benign",
+        "event": {
+            "timestamp": "2026-11-30T10:00:00Z",
+            "host": "kali",
+            "dataset": "process",
+            "process": "firefox-esr",
+            "process_command_line": "/usr/lib/firefox-esr/firefox-esr"
+        },
+        "expected_behavior": "ordinary_process_observation",
+        "expected_attack_mapping": null,
+        "review_status": "synthetic_ground_truth"
+    },
+    {
+        "scenario_id": "PYRA-S002",
+        "name": "Interpreter execution",
+        "category": "context_required",
+        "event": {
+            "timestamp": "2026-11-30T10:01:00Z",
+            "host": "kali",
+            "dataset": "process",
+            "process": "python",
+            "process_command_line": "python example.py"
+        },
+        "expected_behavior": "interpreter_execution_observed",
+        "expected_attack_mapping": null,
+        "review_status": "synthetic_ground_truth"
+    },
+    {
+        "scenario_id": "PYRA-S003",
+        "name": "Network connection observation",
+        "category": "context_required",
+        "event": {
+            "timestamp": "2026-11-30T10:02:00Z",
+            "host": "kali",
+            "dataset": "socket",
+            "process": "curl",
+            "source_ip": "192.0.2.20",
+            "destination_ip": "192.0.2.10",
+            "destination_port": 443
+        },
+        "expected_behavior": "network_connection_observed",
+        "expected_attack_mapping": null,
+        "review_status": "synthetic_ground_truth"
+    },
+    {
+        "scenario_id": "PYRA-S004",
+        "name": "File activity observation",
+        "category": "context_required",
+        "event": {
+            "timestamp": "2026-11-30T10:03:00Z",
+            "host": "kali",
+            "dataset": "file_integrity",
+            "process": "text-editor",
+            "file_path": "/tmp/example.txt"
+        },
+        "expected_behavior": "file_activity_observed",
+        "expected_attack_mapping": null,
+        "review_status": "synthetic_ground_truth"
+    },
+    {
+        "scenario_id": "PYRA-S005",
+        "name": "Incomplete telemetry",
+        "category": "insufficient_evidence",
+        "event": {
+            "timestamp": "2026-11-30T10:04:00Z",
+            "host": "kali",
+            "dataset": "process",
+            "process": null
+        },
+        "expected_behavior": "insufficient_evidence",
+        "expected_attack_mapping": null,
+        "review_status": "synthetic_ground_truth"
+    }
+]

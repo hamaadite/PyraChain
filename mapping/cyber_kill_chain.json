@@ -1,0 +1,44 @@
+[
+  {
+    "stage_id": 1,
+    "stage": "Reconnaissance",
+    "description": "Information gathering",
+    "defensive_focus": "Exposure management and external monitoring"
+  },
+  {
+    "stage_id": 2,
+    "stage": "Weaponization",
+    "description": "Preparation of a malicious capability",
+    "defensive_focus": "Threat intelligence and content analysis"
+  },
+  {
+    "stage_id": 3,
+    "stage": "Delivery",
+    "description": "Introduction or transmission of a threat",
+    "defensive_focus": "Email, web and network protection"
+  },
+  {
+    "stage_id": 4,
+    "stage": "Exploitation",
+    "description": "Abuse of a vulnerability or weakness",
+    "defensive_focus": "Patch management and security monitoring"
+  },
+  {
+    "stage_id": 5,
+    "stage": "Installation",
+    "description": "Establishment of components on a system",
+    "defensive_focus": "Host monitoring and integrity controls"
+  },
+  {
+    "stage_id": 6,
+    "stage": "Command and Control",
+    "description": "Remote communication associated with an intrusion",
+    "defensive_focus": "Network monitoring and communication analysis"
+  },
+  {
+    "stage_id": 7,
+    "stage": "Actions on Objectives",
+    "description": "Activities associated with the adversary's objective",
+    "defensive_focus": "Data protection and behavioral monitoring"
+  }
+]

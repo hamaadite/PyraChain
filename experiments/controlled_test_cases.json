@@ -1,0 +1,75 @@
+[
+    {
+        "test_id": "PYRA-T001",
+        "description": "Process name is present",
+        "event": {
+            "timestamp": "2026-11-30T10:00:00Z",
+            "host": "kali",
+            "process": "python",
+            "dataset": "process"
+        },
+        "expected_observation": true
+    },
+    {
+        "test_id": "PYRA-T002",
+        "description": "Process name is missing",
+        "event": {
+            "timestamp": "2026-11-30T10:01:00Z",
+            "host": "kali",
+            "process": null,
+            "dataset": "process"
+        },
+        "expected_observation": false
+    },
+    {
+        "test_id": "PYRA-T003",
+        "description": "Process name is empty",
+        "event": {
+            "timestamp": "2026-11-30T10:02:00Z",
+            "host": "kali",
+            "process": "",
+            "dataset": "process"
+        },
+        "expected_observation": false
+    },
+    {
+        "test_id": "PYRA-T004",
+        "description": "Network event without process name",
+        "event": {
+            "timestamp": "2026-11-30T10:03:00Z",
+            "host": "kali",
+            "process": null,
+            "dataset": "socket",
+            "destination_ip": "192.0.2.10"
+        },
+        "expected_observation": false
+    },
+    {
+        "test_id": "PYRA-T005",
+        "description": "File event with process name",
+        "event": {
+            "timestamp": "2026-11-30T10:04:00Z",
+            "host": "kali",
+            "process": "text-editor",
+            "dataset": "file_integrity",
+            "file_path": "/tmp/example.txt"
+        },
+        "expected_observation": true
+    },
+    {
+        "test_id": "PC-005",
+        "description": "Real Auditd command event with process field absent",
+        "event": {
+            "timestamp": "2026-12-02T16:55:55.907Z",
+            "host": "kali",
+            "user": "pro",
+            "process": null,
+            "process_executable": "/usr/bin/sudo",
+            "process_command_line": "/usr/bin/touch /tmp/pyrachain_pc005_marker",
+            "auditd_command": "/usr/bin/touch /tmp/pyrachain_pc005_marker",
+            "event_module": "auditd",
+            "event_action": "ran-command"
+        },
+        "expected_observation": false
+    }
+]

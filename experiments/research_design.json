@@ -1,0 +1,49 @@
+{
+    "project": "PyraChain",
+    "research_question": "Does a multi-framework analytical model provide more structured and contextual interpretation of defensive telemetry than isolated framework perspectives?",
+    "objective": "Evaluate the complementarity of four cybersecurity framework perspectives when analyzing defensive telemetry.",
+    "frameworks": [
+        {
+            "name": "MITRE ATT&CK",
+            "role": "behavior_analysis"
+        },
+        {
+            "name": "Cyber Kill Chain",
+            "role": "intrusion_lifecycle"
+        },
+        {
+            "name": "Unified Kill Chain",
+            "role": "extended_lifecycle_analysis"
+        },
+        {
+            "name": "Pyramid of Pain",
+            "role": "indicator_resilience"
+        }
+    ],
+    "data_source": "Auditbeat telemetry collected from a Kali Linux research environment",
+    "experiment_phases": [
+        "telemetry_collection",
+        "normalization",
+        "data_quality_assessment",
+        "evidence_extraction",
+        "framework_analysis",
+        "cross_framework_comparison",
+        "evaluation"
+    ],
+    "evaluation_metrics": [
+        "telemetry_field_coverage",
+        "evidence_traceability",
+        "mapping_validity",
+        "mapping_completeness",
+        "framework_complementarity",
+        "reproducibility"
+    ],
+    "limitations": [
+        "Telemetry observations do not automatically establish malicious behavior.",
+        "Framework relationships require explicit validation.",
+        "The initial dataset is collected from a single research environment.",
+        "The simplified Unified Kill Chain representation requires validation.",
+        "The experiment is exploratory until independently evaluated."
+    ],
+    "validation_status": "research_design_only"
+}

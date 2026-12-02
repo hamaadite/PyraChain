@@ -1,0 +1,15 @@
+[
+  {
+    "detection_id": "PC-DEMO-001",
+    "technique_id": "T1059",
+    "technique_name": "Command and Scripting Interpreter",
+    "tactic": "Execution",
+    "evidence_required": [
+      "Verified interpreter-related activity",
+      "Supporting event context",
+      "Corroborating telemetry"
+    ],
+    "confidence": "unvalidated",
+    "status": "research_reference_only"
+  }
+]

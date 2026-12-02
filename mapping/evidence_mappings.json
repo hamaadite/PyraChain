@@ -1,0 +1,33 @@
+[
+    {
+        "mapping_id": "PYRA-001",
+        "evidence_type": "process_observation",
+        "required_fields": [
+            "timestamp",
+            "host",
+            "process"
+        ],
+        "description": "A process was recorded by the telemetry source.",
+        "attack_mapping": {
+            "technique_id": null,
+            "technique_name": null,
+            "status": "not_assigned"
+        },
+        "cyber_kill_chain": {
+            "stage": null,
+            "status": "not_assigned"
+        },
+        "unified_kill_chain": {
+            "phase": null,
+            "status": "not_assigned"
+        },
+        "pyramid_of_pain": {
+            "level": null,
+            "status": "not_assigned"
+        },
+        "validation": {
+            "status": "unvalidated",
+            "reason": "Process presence alone does not establish adversary behavior."
+        }
+    }
+]

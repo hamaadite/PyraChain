@@ -1,0 +1,10 @@
+[
+    {
+        "rule_id": "PC-OBS-001",
+        "name": "Process name present",
+        "field": "process",
+        "condition": "not_empty",
+        "description": "Records events containing a process name.",
+        "classification": "telemetry_observation"
+    }
+]

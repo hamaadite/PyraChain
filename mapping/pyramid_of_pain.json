@@ -1,0 +1,44 @@
+[
+  {
+    "level": 1,
+    "category": "Hash Values",
+    "relative_pain": "Low",
+    "defensive_value": "Exact-file identification",
+    "resilience": "Low"
+  },
+  {
+    "level": 2,
+    "category": "IP Addresses",
+    "relative_pain": "Low",
+    "defensive_value": "Network indicator matching",
+    "resilience": "Low"
+  },
+  {
+    "level": 3,
+    "category": "Domain Names",
+    "relative_pain": "Moderate",
+    "defensive_value": "Domain-based indicator matching",
+    "resilience": "Low to moderate"
+  },
+  {
+    "level": 4,
+    "category": "Network and Host Artifacts",
+    "relative_pain": "Moderate to high",
+    "defensive_value": "Contextual artifact analysis",
+    "resilience": "Moderate"
+  },
+  {
+    "level": 5,
+    "category": "Tools",
+    "relative_pain": "High",
+    "defensive_value": "Tool-related detection and analysis",
+    "resilience": "Moderate to high"
+  },
+  {
+    "level": 6,
+    "category": "TTPs",
+    "relative_pain": "Highest",
+    "defensive_value": "Behavior-oriented detection",
+    "resilience": "Potentially high"
+  }
+]

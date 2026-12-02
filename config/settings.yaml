@@ -1,0 +1,17 @@
+project:
+  name: PyraChain
+  version: 0.1.0
+
+elasticsearch:
+  hosts:
+    - "https://localhost:9200"
+  index: "auditbeat-*"
+  verify_certs: false
+  request_timeout: 30
+
+research:
+  frameworks:
+    - cyber_kill_chain
+    - unified_kill_chain
+    - mitre_attack
+    - pyramid_of_pain

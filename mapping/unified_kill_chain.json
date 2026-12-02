@@ -1,0 +1,62 @@
+[
+  {
+    "phase_id": 1,
+    "phase": "Reconnaissance",
+    "description": "Information gathering and discovery",
+    "defensive_focus": "Exposure monitoring and threat intelligence"
+  },
+  {
+    "phase_id": 2,
+    "phase": "Resource Development",
+    "description": "Preparation of resources associated with activity",
+    "defensive_focus": "Threat intelligence and contextual analysis"
+  },
+  {
+    "phase_id": 3,
+    "phase": "Initial Access",
+    "description": "Assessment of activity associated with gaining access",
+    "defensive_focus": "Access monitoring and preventive controls"
+  },
+  {
+    "phase_id": 4,
+    "phase": "Execution",
+    "description": "Analysis of observed code or process execution",
+    "defensive_focus": "Endpoint telemetry and behavior monitoring"
+  },
+  {
+    "phase_id": 5,
+    "phase": "Persistence",
+    "description": "Analysis of activity associated with maintaining access",
+    "defensive_focus": "Configuration and integrity monitoring"
+  },
+  {
+    "phase_id": 6,
+    "phase": "Privilege and Identity",
+    "description": "Analysis of identity and permission-related activity",
+    "defensive_focus": "Identity monitoring and access controls"
+  },
+  {
+    "phase_id": 7,
+    "phase": "Defense Evasion",
+    "description": "Analysis of activity that may obscure or evade detection",
+    "defensive_focus": "Telemetry integrity and behavioral analysis"
+  },
+  {
+    "phase_id": 8,
+    "phase": "Discovery",
+    "description": "Analysis of activity involving system or environment discovery",
+    "defensive_focus": "Baseline analysis and behavioral monitoring"
+  },
+  {
+    "phase_id": 9,
+    "phase": "Lateral Movement",
+    "description": "Analysis of activity across systems",
+    "defensive_focus": "Network and identity monitoring"
+  },
+  {
+    "phase_id": 10,
+    "phase": "Collection and Impact",
+    "description": "Analysis of activity affecting information or resources",
+    "defensive_focus": "Data protection and system monitoring"
+  }
+]
