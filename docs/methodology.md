@@ -1,160 +1,259 @@
-# PyraChain Research Methodology
+# PyraChain — Technical Methodology
 
-## 1. Research aim
+## 1. Project aim
 
-PyraChain investigates how host security telemetry can be collected,
-normalized and evaluated using evidence-based detection rules.
+PyraChain investigates how host security telemetry can be collected, normalized and evaluated using evidence-based observation rules.
 
-The central research question is:
+The technical objective is to establish a reproducible processing pipeline that assesses evidence completeness, records observed system activity and supports structured analysis using established cybersecurity frameworks.
 
-How can the quality and contextual relevance of security detection
-evidence be evaluated across established cybersecurity frameworks?
+The current implementation is a technical prototype. It does not claim validated real-world attack detection effectiveness.
 
 ## 2. Experimental environment
 
-The initial experimental environment consists of:
+The initial laboratory environment consists of:
 
 - Kali Linux virtual machine
 - Elastic Auditbeat
 - Elasticsearch
 - Kibana
-- Python-based PyraChain processing scripts
+- Python virtual environment
+- PyraChain processing and evaluation scripts
 
-The environment provides host-level telemetry for controlled evaluation.
+Auditbeat supplies host telemetry, while Elasticsearch provides storage and retrieval.
+
+The current evaluation is primarily based on a single laboratory host.
 
 ## 3. Data collection
 
 Auditbeat collects host activity and forwards events to Elasticsearch.
 
-PyraChain retrieves relevant events through its collector.
+The PyraChain collector retrieves relevant events from Elasticsearch.
 
-The collected telemetry includes process, authentication, file integrity
-and network-related observations where available.
+The available telemetry includes:
+
+- Process activity
+- Network connections
+- File integrity activity
+- Authentication and session activity
+- User and identity activity
+- Service lifecycle events
+- Security configuration events
+
+The latest recorded normalized dataset contains 15,341 events.
+
+This count describes the dataset used in the current development evaluation, not a fixed or permanent dataset size.
 
 ## 4. Event normalization
 
 Raw telemetry is transformed into a consistent event structure.
 
-Normalization extracts fields including:
+The normalization process extracts fields including:
 
 - Timestamp
 - Host
+- Dataset
+- Event module
+- Event category
+- Event action
 - User identity
-- Process information
-- Command-line information
-- Event category and action
+- Process name and executable
+- Process command-line information
 - Network addresses and ports
-- Source document identifier
+- File paths
+- Source document identifiers
 
 Missing information is retained as missing rather than invented.
 
-## 5. Detection evaluation
+Normalization provides a common structure for subsequent rule evaluation.
 
-Normalized events are evaluated against configured detection rules.
+## 5. Observation and evidence rules
 
-Each evaluation records:
+PyraChain uses JSON-based rules to identify relevant telemetry observations.
+
+The initial observation rules assess process information, including process name and executable availability.
+
+A separate evidence-based rule set contains nine rules:
+
+1. Command execution observed.
+2. Network connection observed.
+3. File activity observed.
+4. Process lifecycle observed.
+5. Authentication and session activity observed.
+6. Service lifecycle observed.
+7. Security configuration activity observed.
+8. Program crash observed.
+9. System login observed.
+
+Each rule defines event selectors and required evidence fields.
+
+Rule matching establishes that an event meets the configured observation criteria. It does not independently establish malicious behaviour.
+
+## 6. Evidence completeness assessment
+
+The evidence mapping engine evaluates matched events against each rule's required evidence fields.
+
+Each observation records:
 
 - Rule identifier
 - Observation type
-- Required evidence
-- Missing evidence
-- Event context
-- Evaluation status
-- Framework mapping, where justified
+- Timestamp
+- Host
+- Source document
+- Available required evidence
+- Missing evidence fields
+- Observation status
+- Mapping status
+- Reason for classification
 
-An observation is not automatically classified as malicious.
+The latest recorded evaluation produced:
 
-## 6. Evidence assessment
+| Measurement | Result |
+|---|---:|
+| Input events | 15,341 |
+| Rules evaluated | 9 |
+| Rule-event observations | 14,691 |
+| Complete observations | 14,691 |
+| Incomplete observations | 0 |
 
-PyraChain distinguishes evidence completeness from detection accuracy.
+The observation count represents rule-event associations. A single event may match more than one rule.
 
-Evidence completeness measures whether the fields required by a
-particular rule are available.
+Evidence completeness means that the configured required fields are present. It does not establish that the recorded activity is malicious, relevant to an attack or sufficient for a framework mapping.
 
-A complete evidence record does not establish that an attack occurred.
+## 7. Controlled testing
 
-Events may be classified as observation_only or requires_context,
-depending on the rule and available evidence.
+Controlled experiments assess whether the evaluation logic behaves as expected under predefined conditions.
 
-## 7. Controlled experiments
+The current test suite contains six test cases:
 
-Controlled tests assess whether the evaluation logic behaves as expected.
+- Process name and executable present.
+- Process name and executable missing.
+- Empty process information.
+- Network event without process information.
+- File event with process information.
+- PC-005: real Auditd command execution telemetry.
 
-The current test suite includes:
+The multi-rule controlled test runner evaluates two observation rules across six cases, producing twelve evaluations.
 
-- Process name present
-- Process name missing
-- Empty process name
-- Network event without process name
-- File event with process name
-- PC-005: real Auditd command execution telemetry
+The latest recorded result was:
 
-PC-005 records a benign file-creation command. Its evaluation demonstrates
-that command execution can be observed without being classified as an attack.
+- 12 evaluations passed.
+- 0 evaluations failed.
 
-The controlled test runner evaluates process-presence observations.
-It does not independently measure real-world attack detection accuracy.
+PC-005 records a benign file-creation command. The event demonstrates that command execution can be observed without being treated as proof of an attack.
 
-## 8. Framework integration
+These results demonstrate expected behaviour against the configured test cases. They do not establish real-world detection accuracy.
 
-PyraChain explores relationships with:
+## 8. Cybersecurity framework integration
 
-### MITRE ATT&CK
-Provides a behavioural taxonomy for describing adversary tactics
-and techniques. Mappings require supporting behavioural evidence.
+PyraChain incorporates four complementary analytical frameworks.
 
-### Cyber Kill Chain
-Provides a model for considering stages of an intrusion.
+### 8.1 MITRE ATT&CK
 
-### Unified Kill Chain
-Provides a broader view of adversary activity across intrusion stages.
+Provides a structured knowledge base for describing adversary tactics and techniques.
 
-### Pyramid of Pain
-Provides a conceptual model for considering the relative difficulty
-of changing different types of indicators.
+Technique assignments require sufficient behavioural evidence and contextual justification.
 
-Framework mappings and scores must be supported by documented rules
-and evidence. Unsupported mappings should remain unassigned.
+### 8.2 Cyber Kill Chain
 
-## 9. Evaluation limitations
+Provides a seven-stage model for organizing intrusion lifecycle activity.
 
-The current results are based primarily on a single virtual machine.
+Telemetry observations should only be assigned to stages when the evidence supports the classification.
 
-The number of processed events and completed evidence records does
-not establish detection accuracy.
+### 8.3 Unified Kill Chain
 
-Further work is required to measure:
+Provides a broader lifecycle perspective using the project's simplified ten-phase representation.
 
-- True positives
-- False positives
-- True negatives
-- False negatives
-- Precision
-- Recall
-- Detection coverage
-- Performance across multiple hosts
+The project representation is intended for analytical exploration and should not be interpreted as a complete authoritative reconstruction of every Unified Kill Chain relationship.
+
+### 8.4 Pyramid of Pain
+
+Provides a conceptual model for considering the relative difficulty adversaries face when changing detection indicators.
+
+A Pyramid of Pain level should only be assigned when the observed indicator has been identified and classified appropriately.
+
+### 8.5 Integration policy
+
+The framework integration engine combines evidence observations with the four framework definitions.
+
+The current implementation deliberately leaves individual mappings unassigned.
+
+It does not automatically infer ATT&CK techniques, Kill Chain stages, Unified Kill Chain phases or Pyramid of Pain levels from generic telemetry observations.
+
+Framework relationships are treated as complementary analytical dimensions and remain unvalidated.
+
+## 9. Project validation
+
+The project validator checks the availability and readability of important outputs.
+
+It currently checks:
+
+- Normalized event data.
+- Evidence mapping report.
+- Framework integration report.
+- Controlled test report.
+- Mapping validation report.
+- Consistency between evidence and integration observation counts.
+- Consistency between the integration summary and its observations.
+
+The latest recorded project validation completed with all checks passing.
+
+These checks establish file integrity and internal consistency, not detection effectiveness.
 
 ## 10. Reproducibility
 
-Experiments should record:
+The processing pipeline is implemented as separate Python scripts.
 
-- Test identifier
-- Test description
-- Input event
-- Expected observation
-- Actual evaluation
-- Relevant rule
-- Output report
+The main workflow is:
 
-Configuration changes and test results should be preserved so
-experiments can be repeated and compared.
+1. Collect telemetry.
+2. Normalize events.
+3. Execute controlled tests.
+4. Generate evidence observations.
+5. Integrate framework definitions.
+6. Validate project outputs.
 
-## 11. Research integrity
+The project uses JSON and JSONL files for rules, mappings, normalized events and reports.
 
-PyraChain aims to avoid overstating detection capability.
+Git provides version control for source code and configuration.
+
+Local telemetry and generated results are excluded from the repository.
+
+## 11. Evaluation limitations
+
+The current prototype has several limitations:
+
+- Evaluation is primarily based on one Kali Linux virtual machine.
+- The dataset represents one development environment and collection period.
+- Controlled tests do not establish real-world attack detection accuracy.
+- The ATT&CK reference set is limited.
+- Individual framework mappings are not yet validated.
+- Framework integration currently combines definitions and observations rather than performing contextual adversary-behaviour inference.
+- Multi-host testing has not been established.
+- Detection coverage, false-positive rates and operational performance require further evaluation.
+
+## 12. Future technical development
+
+Potential extensions include:
+
+- Reproducible attack simulation.
+- Expanded positive and negative test scenarios.
+- Context-aware ATT&CK mapping.
+- Evidence-based Kill Chain correlation.
+- Indicator classification and Pyramid of Pain scoring.
+- Detection coverage measurement.
+- Multi-host experimentation.
+- Comparative detection evaluation.
+
+## 13. Research integrity
+
+PyraChain aims to maintain a clear distinction between observed telemetry, evidence completeness, behavioural interpretation and confirmed malicious activity.
 
 Missing evidence must remain visible.
+
 Uncertain classifications must remain uncertain.
+
 Framework mappings must be justified.
-Controlled test results must be distinguished from real-world
-security effectiveness.
+
+Controlled test results must not be presented as proof of real-world detection effectiveness.
+
+The project is intended as a practical cybersecurity engineering and research prototype whose capabilities can be extended and validated through future experimentation.
