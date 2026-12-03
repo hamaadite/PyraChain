@@ -62,22 +62,28 @@ def is_interpreter(value):
 
     if executable_name.startswith("python"):
         suffix = executable_name[6:]
-        if suffix.startswith(("2", "3")) and suffix[1:].replace(".", "").isdigit():
-            return True
+        if suffix.startswith(("2", "3")):
+            return suffix[1:].replace(".", "").isdigit()
 
     return False
+
+
+def unassigned_attack(reason):
+    return {
+        "technique_id": None,
+        "technique_name": None,
+        "status": "unassigned",
+        "confidence": "insufficient_evidence",
+        "reason": reason
+    }
 
 
 def evaluate_attack_mapping(observation):
 
     if observation.get("observation") != "command_execution_observed":
-        return {
-            "technique_id": None,
-            "technique_name": None,
-            "status": "unassigned",
-            "confidence": "insufficient_evidence",
-            "reason": "This observation is not a command execution event."
-        }
+        return unassigned_attack(
+            "This observation is not a command execution event."
+        )
 
     context = observation.get("event_context", {})
 
@@ -85,39 +91,87 @@ def evaluate_attack_mapping(observation):
     command_line = context.get("process_command_line")
     auditd_command = context.get("auditd_command")
 
-    # Check the actual executable field first.
-    interpreter_found = is_interpreter(executable)
-
-    # Only inspect the first command token, not every argument.
     command_tokens = get_command_tokens(command_line)
 
     if not command_tokens:
         command_tokens = get_command_tokens(auditd_command)
 
-    if command_tokens and is_interpreter(command_tokens[0]):
-        interpreter_found = True
+    executable_is_interpreter = is_interpreter(executable)
 
-    if interpreter_found:
-        return {
-            "technique_id": "T1059",
-            "technique_name": "Command and Scripting Interpreter",
-            "status": "candidate",
-            "confidence": "requires_review",
-            "reason": (
-                "An interpreter executable or command was identified. "
-                "This is a candidate mapping for analyst review only. "
-                "Malicious intent and adversary activity have not "
-                "been established."
-            )
-        }
+    command_is_interpreter = (
+        bool(command_tokens)
+        and is_interpreter(command_tokens[0])
+    )
+
+    if not executable_is_interpreter and not command_is_interpreter:
+        return unassigned_attack(
+            "No qualifying command interpreter executable was identified."
+        )
+
+    # Exclude only the known controlled PyraChain echo test.
+    command_text = " ".join(command_tokens)
+
+    is_simple_echo_test = (
+        command_is_interpreter
+        and "-c" in command_tokens
+        and command_tokens.index("-c") + 1 < len(command_tokens)
+        and command_tokens[
+            command_tokens.index("-c") + 1
+        ].lower() == "echo"
+        and "PYRACHAIN-TEST-" in command_text
+    )
+
+    if is_simple_echo_test:
+        return unassigned_attack(
+            "A known benign PyraChain echo test command was observed. "
+            "This controlled test does not establish adversary activity."
+        )
+
+    script_extensions = (
+        ".py",
+        ".pyw",
+        ".sh",
+        ".bash",
+        ".ps1",
+        ".pl",
+        ".rb",
+        ".js",
+        ".vbs"
+    )
+
+    executes_script = any(
+        token.lower().endswith(script_extensions)
+        for token in command_tokens[1:]
+    )
+
+    interpreter_options = {
+        "-c",
+        "-e",
+        "-command",
+        "-encodedcommand"
+    }
+
+    uses_execution_option = any(
+        token.lower() in interpreter_options
+        for token in command_tokens[1:]
+    )
+
+    if not executes_script and not uses_execution_option:
+        return unassigned_attack(
+            "Interpreter command identified, but no explicit script "
+            "execution or command-execution option was observed."
+        )
 
     return {
-        "technique_id": None,
-        "technique_name": None,
-        "status": "unassigned",
-        "confidence": "insufficient_evidence",
+        "technique_id": "T1059",
+        "technique_name": "Command and Scripting Interpreter",
+        "status": "candidate",
+        "confidence": "requires_review",
         "reason": (
-            "No qualifying command interpreter executable was identified."
+            "An interpreter execution pattern was identified. "
+            "This is a candidate mapping for analyst review only. "
+            "Malicious intent and adversary activity have not "
+            "been established."
         )
     }
 
@@ -190,8 +244,10 @@ def main():
     report = {
         "project": "PyraChain",
         "report_type": "framework_integration",
-        "input_events": evidence["input_events"],
-        "evidence_observations": evidence["total_observations"],
+
+        "input_events": evidence.get("input_events", 0),
+
+        "evidence_observations": len(evidence["observations"]),
 
         "framework_definitions": {
             "mitre_attack": attack,
@@ -204,49 +260,46 @@ def main():
 
         "integration_summary": {
             "observations_processed": len(integrated_observations),
-            "mitre_attack_assigned": 0,
-            "mitre_attack_candidates": attack_candidates,
-            "mitre_attack_unassigned": attack_unassigned,
-            "cyber_kill_chain_assigned": 0,
-            "unified_kill_chain_assigned": 0,
-            "pyramid_of_pain_assigned": 0,
-            "mapping_policy": (
-                "Candidate mappings identify potentially relevant "
-                "telemetry and require human review. They do not "
-                "represent confirmed attacks or validated detections."
-            )
+
+            "mitre_attack": {
+                "candidates": attack_candidates,
+                "unassigned": attack_unassigned
+            },
+
+            "cyber_kill_chain": 0,
+            "unified_kill_chain": 0,
+            "pyramid_of_pain": 0
         },
 
         "observations": integrated_observations,
 
         "scope_note": (
-            "This report integrates evidence-based telemetry observations "
-            "with framework definitions. ATT&CK candidates require review. "
-            "Other framework mappings remain unassigned until explicit "
-            "mapping criteria are implemented and tested. The report "
-            "does not claim confirmed attacks or validated detection coverage."
+            "Framework assignments are conservative candidate mappings. "
+            "A candidate is not a confirmed detection or proof of malicious "
+            "activity. Cyber Kill Chain, Unified Kill Chain and Pyramid of "
+            "Pain assignments remain unimplemented pending validated criteria."
         )
     }
 
+    os.makedirs("results", exist_ok=True)
+
     with open(OUTPUT_PATH, "w", encoding="utf-8") as file:
-        json.dump(report, file, indent=4)
+        json.dump(report, file, indent=2)
 
-    print("\n--- PyraChain Framework Integration Engine ---")
-    print(f"Input events: {report['input_events']}")
-    print(f"Evidence observations: {report['evidence_observations']}")
-    print(f"Observations integrated: {len(integrated_observations)}")
+    print("\n--- Framework Integration Summary ---")
+    print("Input events:", report["input_events"])
+    print("Evidence observations:", report["evidence_observations"])
 
-    print("\n--- MITRE ATT&CK Results ---")
-    print("Confirmed assignments: 0")
-    print(f"Candidates: {attack_candidates}")
-    print(f"Unassigned: {attack_unassigned}")
+    print("\nMITRE ATT&CK:")
+    print("Candidates:", attack_candidates)
+    print("Unassigned:", attack_unassigned)
 
-    print("\n--- Other Framework Assignments ---")
+    print("\nOther Framework Assignments:")
     print("Cyber Kill Chain: 0")
     print("Unified Kill Chain: 0")
     print("Pyramid of Pain: 0")
 
-    print(f"\n[+] Report saved to {OUTPUT_PATH}")
+    print("\n[+] Report saved to", OUTPUT_PATH)
 
 
 if __name__ == "__main__":
