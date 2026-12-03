@@ -114,6 +114,7 @@ def main():
                 "host": event.get("host"),
                 "source_document": event.get("document_id"),
                 "evidence": evidence,
+                "event_context": event,
                 "missing_fields": missing,
                 "observation_status": observation_status,
                 "mapping_status": rule["mapping_status"],
