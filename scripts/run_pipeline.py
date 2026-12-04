@@ -31,6 +31,7 @@ STAGES = [
     ("Evidence mapping", "evidence_mapping_engine.py"),
     ("Framework integration", "framework_integration_engine.py"),
     ("Project validation", "project_validator.py"),
+    ("SSH brute-force detection", "bruteforce_detector.py"),
 ]
 
 
@@ -147,11 +148,17 @@ def main():
         print("- results/controlled_test_report.json")
         print("- results/evidence_mapping_report.json")
         print("- results/framework_integration_report.json")
+        print("- results/bruteforce_detection_report.json")
 
         return 0
 
-    except (RuntimeError, FileNotFoundError, subprocess.CalledProcessError,
-            json.JSONDecodeError, OSError) as error:
+    except (
+        RuntimeError,
+        FileNotFoundError,
+        subprocess.CalledProcessError,
+        json.JSONDecodeError,
+        OSError
+    ) as error:
 
         print("\n" + "=" * 60)
         print("PYRACHAIN PIPELINE FAILED")
