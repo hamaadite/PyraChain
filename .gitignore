@@ -25,3 +25,7 @@ logs/
 .DS_Store
 Thumbs.db
 *.before_*.py
+
+# Temporary source snapshots
+*.before_*
+*.pre_*

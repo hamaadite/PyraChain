@@ -1,0 +1,60 @@
+{
+  "version": "1.0",
+  "description": "Conservative evidence-based rules for candidate framework mapping.",
+  "scope": "Candidate classifications only. These rules do not establish malicious intent.",
+  "cyber_kill_chain": {
+    "file_creation": {
+      "stage": "Installation",
+      "required_evidence": [
+        "file_path",
+        "event_action"
+      ],
+      "required_action": "created",
+      "status": "requires_review",
+      "limitation": "File creation alone does not establish adversary installation."
+    }
+  },
+  "unified_kill_chain": {
+    "command_execution": {
+      "phase": "Execution",
+      "required_evidence": [
+        "process_executable",
+        "process_command_line"
+      ],
+      "status": "requires_review",
+      "limitation": "Observed command execution does not establish adversary execution."
+    }
+  },
+  "pyramid_of_pain": {
+    "hash": {
+      "level": 1,
+      "category": "Hash Values",
+      "required_evidence": ["file_hash"]
+    },
+    "ip_address": {
+      "level": 2,
+      "category": "IP Addresses",
+      "required_evidence": ["source_ip"]
+    },
+    "domain": {
+      "level": 3,
+      "category": "Domain Names",
+      "required_evidence": ["domain_name"]
+    },
+    "host_artifact": {
+      "level": 4,
+      "category": "Network and Host Artifacts",
+      "required_evidence": ["file_path"]
+    },
+    "tool": {
+      "level": 5,
+      "category": "Tools",
+      "required_evidence": ["identified_tool"]
+    },
+    "ttp": {
+      "level": 6,
+      "category": "TTPs",
+      "required_evidence": ["validated_behavior"]
+    }
+  }
+}
